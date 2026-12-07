@@ -1,0 +1,146 @@
+/* The Last Light — painted dusk palette, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #101018;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f0e6d0;
+  display: flex; justify-content: center;
+  min-height: 100vh;
+}
+#app {
+  width: 1280px; max-width: 100vw;
+  background: #1a1626;
+  display: flex; flex-direction: column;
+  box-shadow: 0 0 60px #000;
+}
+.hidden { display: none !important; }
+
+/* ---- top bar ---- */
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 18px;
+  background: linear-gradient(#2e2440, #241c33);
+  border-bottom: 2px solid #c9a227;
+}
+#title { font-size: 22px; letter-spacing: 2px; color: #ffe9a8; white-space: nowrap; }
+#subtitle { font-size: 14px; color: #b9a06a; letter-spacing: 0; font-style: italic; }
+#objective { flex: 1; text-align: center; font-style: italic; color: #d8c690; font-size: 15px; }
+#ship { color: #9fc3e8; font-size: 14px; white-space: nowrap; }
+#ship b { color: #fff; }
+#topbtns button {
+  background: #3a2f55; color: #ffe9a8; border: 1px solid #c9a227;
+  border-radius: 6px; width: 34px; height: 34px; font-size: 17px; cursor: pointer;
+}
+#topbtns button:hover { background: #55467a; }
+
+/* ---- scene ---- */
+#sceneWrap { position: relative; width: 100%; height: 560px; background: #000; overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+.scene svg { width: 100%; height: 100%; display: block; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  background: rgba(20, 16, 40, 0.55); color: #ffe9a8;
+  border: 2px solid #ffe9a8; border-radius: 999px;
+  width: 46px; height: 46px; font-size: 22px; cursor: pointer;
+  animation: pulse 2.2s ease-in-out infinite;
+  z-index: 5;
+}
+.hotspot:hover { background: rgba(201, 162, 39, 0.85); color: #241c33; transform: translate(-50%, -50%) scale(1.12); }
+.hotspot span {
+  display: none; position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%);
+  background: #241c33; color: #ffe9a8; font-size: 13px; font-family: Georgia, serif;
+  padding: 4px 10px; border-radius: 6px; border: 1px solid #c9a227; white-space: nowrap;
+}
+.hotspot:hover span { display: block; }
+.hotspot.used { opacity: 0.35; animation: none; }
+.hotspot.hidden-spot { display: none; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 233, 168, 0); }
+}
+
+/* scene life */
+.bob { animation: bob 4s ease-in-out infinite; transform-origin: 1050px 470px; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.flame { animation: flick 0.9s ease-in-out infinite alternate; transform-origin: 850px 420px; }
+@keyframes flick { from { transform: scaleY(1) skewX(-1deg); opacity: 0.95; } to { transform: scaleY(1.12) skewX(1.5deg); opacity: 1; } }
+.fireGlow { animation: glowPulse 1.6s ease-in-out infinite alternate; }
+@keyframes glowPulse { from { opacity: 0.75; } to { opacity: 1; } }
+.lampGlow { animation: glowPulse 2.4s ease-in-out infinite alternate; }
+.rain line { animation: rainFall 1.1s linear infinite; }
+@keyframes rainFall { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+.motes circle { animation: drift 7s ease-in-out infinite alternate; }
+.motes circle:nth-child(2) { animation-delay: -2s; }
+.motes circle:nth-child(3) { animation-delay: -4s; }
+.motes circle:nth-child(4) { animation-delay: -1s; }
+.motes circle:nth-child(5) { animation-delay: -5s; }
+@keyframes drift { from { transform: translate(0, 0); opacity: 0.4; } to { transform: translate(14px, -10px); opacity: 0.8; } }
+#lampFlame, #lampHalo, #lampBeam { transition: opacity 1.2s ease; }
+#lampBeam { animation: sweep 6s ease-in-out infinite alternate; transform-origin: 640px 255px; }
+@keyframes sweep { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
+
+/* ---- dialogue ---- */
+#dialogue {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 12px 20px; min-height: 74px;
+  background: linear-gradient(#2a2138, #1e1830);
+  border-top: 2px solid #c9a227;
+}
+#speaker {
+  background: #c9a227; color: #241c33; font-weight: bold;
+  padding: 4px 12px; border-radius: 6px; white-space: nowrap; margin-top: 2px;
+}
+#line { font-size: 18px; line-height: 1.45; color: #f0e6d0; font-style: italic; }
+
+/* ---- inventory ---- */
+#inventoryBar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 18px 14px;
+  background: #241c33;
+  border-top: 1px solid #55467a;
+}
+#invLabel { font-size: 13px; color: #b9a06a; font-style: italic; max-width: 240px; }
+#inventory { display: flex; gap: 10px; flex: 1; }
+.invSlot {
+  width: 64px; height: 56px; border: 2px dashed #55467a; border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #1a1626; color: #8a7a5a; font-size: 11px; text-align: center;
+}
+.invItem {
+  border-style: solid; border-color: #c9a227; cursor: pointer;
+  background: #2e2440; color: #ffe9a8;
+}
+.invItem:hover { background: #3d3260; }
+.invItem .ico { font-size: 24px; line-height: 1; }
+.invItem.selected { background: #c9a227; color: #241c33; box-shadow: 0 0 12px #ffe9a8; }
+#stats { color: #9fc3e8; font-size: 14px; white-space: nowrap; }
+#stats b { color: #fff; }
+
+/* ---- modals ---- */
+.modal {
+  position: fixed; inset: 0; background: rgba(10, 8, 20, 0.78);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modalBox {
+  width: 560px; max-width: 92vw; background: #241c33; color: #f0e6d0;
+  border: 2px solid #c9a227; border-radius: 12px; padding: 26px 30px;
+  box-shadow: 0 0 50px #000;
+}
+.modalBox h2 { color: #ffe9a8; margin-bottom: 12px; font-size: 24px; }
+.modalBox p { margin-bottom: 12px; line-height: 1.55; font-size: 16px; }
+.modalBox.win { text-align: center; width: 620px; }
+.modalBox.win h2 { font-size: 30px; }
+#winGrade { font-size: 20px; color: #ffe9a8; font-weight: bold; }
+.closeBtn, #againBtn, #codeTry {
+  background: #c9a227; color: #241c33; border: none; border-radius: 8px;
+  padding: 10px 20px; font-size: 16px; font-family: Georgia, serif;
+  font-weight: bold; cursor: pointer; margin-top: 6px;
+}
+.closeBtn:hover, #againBtn:hover, #codeTry:hover { background: #ffe9a8; }
+#codeRow { display: flex; gap: 10px; align-items: center; }
+#codeInput {
+  font-size: 26px; letter-spacing: 10px; text-align: center; width: 170px;
+  padding: 8px; border-radius: 8px; border: 2px solid #c9a227;
+  background: #1a1626; color: #ffe9a8; font-family: Georgia, serif;
+}
+#codeMsg { color: #ff9d8a; min-height: 20px; }

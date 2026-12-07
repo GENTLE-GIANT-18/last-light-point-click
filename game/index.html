@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light — a point-and-click lighthouse mystery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">🕯️ THE LAST LIGHT <span id="subtitle">— a lighthouse mystery</span></div>
+    <div id="objective">Relight the lamp before the ship reaches the rocks</div>
+    <div id="ship">🚢 Ship: <b id="shipDist">100</b> leagues out</div>
+    <div id="topbtns">
+      <button id="soundBtn" title="Sound on/off">🔊</button>
+      <button id="helpBtn" title="How to play">?</button>
+      <button id="restartBtn" title="Restart">↺</button>
+    </div>
+  </header>
+
+  <main id="sceneWrap">
+    <!-- ============ COTTAGE ============ -->
+    <div id="scene-cottage" class="scene">
+      <svg viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-label="The keeper's cottage">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5a4632"/><stop offset="1" stop-color="#3d2f22"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6b4a2f"/><stop offset="1" stop-color="#4a3421"/>
+          </linearGradient>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2c3e57"/><stop offset="0.6" stop-color="#1d2c42"/><stop offset="1" stop-color="#12203a"/>
+          </linearGradient>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a4666"/><stop offset="1" stop-color="#6b5a72"/>
+          </linearGradient>
+          <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffb347" stop-opacity="0.85"/>
+            <stop offset="0.6" stop-color="#ff7b2f" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#ff7b2f" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- walls & floor -->
+        <rect x="0" y="0" width="1280" height="430" fill="url(#wallGrad)"/>
+        <rect x="0" y="430" width="1280" height="130" fill="#5d4128"/>
+        <g stroke="#4a3421" stroke-width="2" opacity="0.7">
+          <line x1="0" y1="470" x2="1280" y2="470"/><line x1="0" y1="510" x2="1280" y2="510"/>
+        </g>
+        <!-- beams -->
+        <rect x="0" y="0" width="1280" height="14" fill="#2e2115"/>
+        <rect x="320" y="0" width="16" height="430" fill="#2e2115" opacity="0.6"/>
+        <rect x="960" y="0" width="16" height="430" fill="#2e2115" opacity="0.6"/>
+
+        <!-- window: storm sea -->
+        <g>
+          <rect x="90" y="80" width="240" height="220" rx="8" fill="#241a10"/>
+          <rect x="102" y="92" width="216" height="196" fill="url(#skyGrad)"/>
+          <path d="M102 210 Q 180 180 260 205 T 318 200 L 318 288 L 102 288 Z" fill="url(#seaGrad)"/>
+          <path d="M102 240 Q 200 225 318 245 L 318 288 L 102 288 Z" fill="#16263f"/>
+          <path d="M150 250 l 14 8 l -20 4 Z" fill="#0e1a2e"/>
+          <path d="M230 262 l 18 6 l -24 5 Z" fill="#0e1a2e"/>
+          <path d="M120 130 q 30 26 60 0 q 30 -26 60 0 q 30 26 60 0" fill="none" stroke="#8fa3c8" stroke-width="3" opacity="0.5"/>
+          <g stroke="#cfe0ff" stroke-width="2" opacity="0.55" class="rain">
+            <line x1="130" y1="100" x2="122" y2="140"/><line x1="180" y1="110" x2="172" y2="150"/>
+            <line x1="230" y1="100" x2="222" y2="140"/><line x1="280" y1="120" x2="272" y2="160"/>
+            <line x1="155" y1="150" x2="147" y2="190"/><line x1="255" y1="160" x2="247" y2="200"/>
+          </g>
+          <line x1="210" y1="92" x2="210" y2="288" stroke="#241a10" stroke-width="8"/>
+          <line x1="102" y1="190" x2="318" y2="190" stroke="#241a10" stroke-width="8"/>
+        </g>
+
+        <!-- shelf with oil can -->
+        <rect x="70" y="330" width="180" height="12" fill="#2e2115"/>
+        <g id="oilCanArt">
+          <rect x="120" y="292" width="52" height="38" rx="6" fill="#8a8f96"/>
+          <rect x="138" y="278" width="16" height="16" rx="3" fill="#6e737a"/>
+          <path d="M172 300 L 196 282 L 196 292 L 174 308 Z" fill="#6e737a"/>
+          <rect x="128" y="302" width="36" height="6" rx="3" fill="#c9a227"/>
+        </g>
+        <rect x="80" y="356" width="26" height="34" rx="4" fill="#7a5c3e"/>
+        <rect x="112" y="356" width="26" height="34" rx="4" fill="#5e7a4e"/>
+
+        <!-- framed picture -->
+        <rect x="380" y="90" width="110" height="80" rx="4" fill="#2e2115"/>
+        <rect x="388" y="98" width="94" height="64" fill="#2c4a6b"/>
+        <path d="M388 150 L 420 118 L 445 140 L 465 122 L 482 150 Z" fill="#1d2c42"/>
+        <rect x="432" y="106" width="10" height="34" fill="#d8cfc0"/>
+        <path d="M432 106 L 437 96 L 442 106 Z" fill="#e8e0d0"/>
+
+        <!-- desk with drawer + journal -->
+        <g>
+          <rect x="380" y="330" width="260" height="16" fill="#6b4a2f"/>
+          <rect x="396" y="346" width="14" height="84" fill="#54371f"/>
+          <rect x="610" y="346" width="14" height="84" fill="#54371f"/>
+          <rect x="430" y="346" width="160" height="52" rx="4" fill="#7a5a38"/>
+          <rect x="430" y="346" width="160" height="52" rx="4" fill="none" stroke="#4a3421" stroke-width="2"/>
+          <circle cx="510" cy="372" r="6" fill="#c9a227"/>
+          <line x1="430" y1="372" x2="590" y2="372" stroke="#4a3421" stroke-width="2"/>
+          <g id="journalArt">
+            <rect x="470" y="300" width="70" height="30" rx="3" fill="#8a2f2f" transform="rotate(-4 505 315)"/>
+            <rect x="474" y="303" width="62" height="24" rx="2" fill="#e8dcc0" transform="rotate(-4 505 315)"/>
+            <line x1="482" y1="310" x2="530" y2="308" stroke="#7a6a4a" stroke-width="2" transform="rotate(-4 505 315)"/>
+            <line x1="482" y1="318" x2="522" y2="316" stroke="#7a6a4a" stroke-width="2" transform="rotate(-4 505 315)"/>
+          </g>
+          <path d="M600 330 q 10 -22 26 -18 q 12 4 6 18 q -6 12 -20 10 q -14 -2 -12 -10" fill="#d8c690"/>
+        </g>
+
+        <!-- fireplace -->
+        <g>
+          <rect x="760" y="180" width="180" height="250" rx="6" fill="#6e5a4e"/>
+          <rect x="780" y="200" width="140" height="230" rx="4" fill="#2e2115"/>
+          <rect x="800" y="300" width="100" height="130" rx="4" fill="#1a120a"/>
+          <ellipse cx="850" cy="400" rx="90" ry="60" fill="url(#fireGlow)" class="fireGlow"/>
+          <g class="flame">
+            <path d="M850 420 q -22 -28 -8 -52 q 4 -10 2 -22 q 14 8 18 24 q 12 -6 10 -20 q 16 18 8 44 q -6 20 -30 26 Z" fill="#ff9d2e"/>
+            <path d="M850 420 q -12 -16 -4 -30 q 6 8 12 10 q 6 -8 4 -16 q 10 12 4 26 q -4 10 -16 10 Z" fill="#ffe08a"/>
+          </g>
+          <rect x="750" y="168" width="200" height="16" rx="4" fill="#54371f"/>
+          <rect x="770" y="140" width="14" height="28" rx="3" fill="#c9a227"/>
+          <rect x="800" y="146" width="26" height="22" rx="3" fill="#5e7a4e"/>
+          <rect x="880" y="146" width="20" height="22" rx="3" fill="#8a2f2f"/>
+        </g>
+
+        <!-- Maren the keeper -->
+        <g id="marenArt" class="bob">
+          <ellipse cx="1050" cy="470" rx="70" ry="12" fill="#000" opacity="0.3"/>
+          <path d="M1000 470 q 6 -110 50 -128 q 44 18 50 128 q -50 14 -100 0 Z" fill="#4a3a5e"/>
+          <path d="M1000 470 q 6 -110 50 -128 q 44 18 50 128" fill="none" stroke="#6b5a8a" stroke-width="3"/>
+          <circle cx="1050" cy="322" r="26" fill="#e8c39a"/>
+          <path d="M1024 318 q 26 -34 52 0 q 2 -26 -26 -26 q -28 0 -26 26" fill="#d8d0c0"/>
+          <circle cx="1050" cy="290" r="9" fill="#c9a227"/>
+          <circle cx="1041" cy="322" r="3" fill="#2e2115"/><circle cx="1059" cy="322" r="3" fill="#2e2115"/>
+          <path d="M1043 336 q 7 5 14 0" fill="none" stroke="#8a5a3a" stroke-width="2"/>
+          <path d="M1010 380 q -18 26 -8 44" fill="none" stroke="#4a3a5e" stroke-width="10" stroke-linecap="round"/>
+          <rect x="1000" y="424" width="16" height="26" rx="4" fill="#c9a227"/>
+          <rect x="1002" y="428" width="12" height="18" rx="2" fill="#ffe9a8"/>
+          <ellipse cx="1008" cy="437" rx="16" ry="12" fill="url(#lampGlow)" class="lampGlow"/>
+        </g>
+
+        <!-- door to the lantern room -->
+        <g id="doorArt">
+          <rect x="1150" y="150" width="110" height="280" rx="6" fill="#3a2a1a"/>
+          <rect x="1162" y="162" width="86" height="256" rx="4" fill="#54371f"/>
+          <rect x="1162" y="162" width="86" height="120" rx="4" fill="none" stroke="#2e2115" stroke-width="3"/>
+          <rect x="1162" y="298" width="86" height="120" rx="4" fill="none" stroke="#2e2115" stroke-width="3"/>
+          <circle cx="1236" cy="292" r="8" fill="#c9a227"/>
+          <rect x="1158" y="120" width="94" height="26" rx="4" fill="#2e2115"/>
+          <text x="1205" y="138" text-anchor="middle" font-size="13" fill="#c9a227" font-family="Georgia, serif">LANTERN ↑</text>
+        </g>
+
+        <!-- rug -->
+        <ellipse cx="640" cy="505" rx="260" ry="26" fill="#7a2f3a" opacity="0.8"/>
+        <ellipse cx="640" cy="505" rx="200" ry="18" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.6"/>
+        <!-- dust motes -->
+        <g fill="#ffe9a8" class="motes">
+          <circle cx="300" cy="120" r="2.5" opacity="0.7"/><circle cx="500" cy="90" r="2" opacity="0.5"/>
+          <circle cx="700" cy="140" r="2.5" opacity="0.6"/><circle cx="900" cy="100" r="2" opacity="0.5"/>
+          <circle cx="600" cy="200" r="2" opacity="0.4"/>
+        </g>
+      </svg>
+      <button class="hotspot" data-h="oil" style="left:11%;top:52%">🛢️<span>Oil can</span></button>
+      <button class="hotspot" data-h="window" style="left:15%;top:22%">🪟<span>Storm window</span></button>
+      <button class="hotspot" data-h="journal" style="left:36%;top:52%">📖<span>Keeper's journal</span></button>
+      <button class="hotspot" data-h="drawer" style="left:38%;top:63%">🗄️<span>Desk drawer</span></button>
+      <button class="hotspot" data-h="fire" style="left:63%;top:56%">🔥<span>Fireplace</span></button>
+      <button class="hotspot" data-h="maren" style="left:79%;top:52%">👵<span>Maren, the keeper</span></button>
+      <button class="hotspot" data-h="door" style="left:90%;top:42%">🚪<span>Lantern room door</span></button>
+    </div>
+
+    <!-- ============ LANTERN ROOM ============ -->
+    <div id="scene-lantern" class="scene hidden">
+      <svg viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-label="The lantern room">
+        <defs>
+          <linearGradient id="lanternWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a3f55"/><stop offset="1" stop-color="#232742"/>
+          </linearGradient>
+          <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a2340"/><stop offset="1" stop-color="#3a2a4a"/>
+          </linearGradient>
+          <radialGradient id="beamGrad" cx="0" cy="0.5" r="1">
+            <stop offset="0" stop-color="#fff6c8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lampCore" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fffbe0"/><stop offset="0.7" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff9d2e"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1280" height="560" fill="url(#lanternWall)"/>
+        <!-- floor -->
+        <rect x="0" y="470" width="1280" height="90" fill="#1a1d31"/>
+        <rect x="0" y="470" width="1280" height="4" fill="#10121f"/>
+        <!-- glass panes: night sea -->
+        <g>
+          <rect x="60" y="60" width="1160" height="260" rx="10" fill="url(#nightSky)"/>
+          <path d="M60 240 Q 300 210 640 235 T 1220 225 L 1220 320 L 60 320 Z" fill="#12203a"/>
+          <path d="M60 270 Q 400 250 1220 268 L 1220 320 L 60 320 Z" fill="#0e1a2e"/>
+          <g fill="#fff" opacity="0.8">
+            <circle cx="200" cy="110" r="2"/><circle cx="420" cy="90" r="2.5"/><circle cx="700" cy="120" r="2"/>
+            <circle cx="950" cy="95" r="2.5"/><circle cx="1120" cy="130" r="2"/><circle cx="560" cy="140" r="1.8"/>
+          </g>
+          <path d="M180 290 l 26 10 l -34 6 Z" fill="#0e1a2e"/>
+          <path d="M1040 285 l 30 8 l -38 8 Z" fill="#0e1a2e"/>
+          <g stroke="#cfe0ff" stroke-width="2" opacity="0.5" class="rain">
+            <line x1="150" y1="70" x2="142" y2="110"/><line x1="500" y1="80" x2="492" y2="120"/>
+            <line x1="850" y1="70" x2="842" y2="110"/><line x1="1150" y1="90" x2="1142" y2="130"/>
+          </g>
+          <g stroke="#1a1626" stroke-width="10">
+            <line x1="360" y1="60" x2="360" y2="320"/><line x1="660" y1="60" x2="660" y2="320"/>
+            <line x1="960" y1="60" x2="960" y2="320"/>
+          </g>
+        </g>
+        <!-- the great lamp -->
+        <g id="lampArt">
+          <rect x="520" y="330" width="240" height="140" fill="#2e3448"/>
+          <rect x="500" y="452" width="280" height="18" fill="#1a1626"/>
+          <rect x="512" y="150" width="256" height="200" rx="10" fill="#1a1626"/>
+          <rect x="528" y="166" width="224" height="168" rx="8" fill="#54688a"/>
+          <path d="M528 260 Q 640 240 752 258 L 752 334 L 528 334 Z" fill="#3d5478"/>
+          <rect x="624" y="300" width="32" height="34" rx="4" fill="#2e2115"/>
+          <g id="lampFlame" opacity="0">
+            <ellipse cx="640" cy="255" rx="86" ry="68" fill="url(#lampCore)"/>
+            <path d="M640 306 q -30 -38 -12 -70 q 6 -14 3 -30 q 18 11 23 32 q 16 -9 13 -27 q 20 25 11 59 q -9 27 -38 36 Z" fill="#fff3b0"/>
+          </g>
+          <ellipse id="lampHalo" cx="640" cy="255" rx="170" ry="125" fill="url(#lampGlow)" opacity="0"/>
+          <g id="lampBeam" opacity="0">
+            <path d="M640 255 L 1280 150 L 1280 360 Z" fill="url(#beamGrad)"/>
+          </g>
+          <g stroke="#c9a227" stroke-width="5">
+            <line x1="640" y1="150" x2="640" y2="350"/>
+            <line x1="512" y1="250" x2="768" y2="250"/>
+          </g>
+          <rect x="612" y="118" width="56" height="32" rx="4" fill="#c9a227"/>
+          <circle cx="640" cy="134" r="8" fill="#e8b64c"/>
+        </g>
+        <!-- oil filler -->
+        <g id="fillerArt">
+          <rect x="430" y="380" width="70" height="70" rx="8" fill="#6e5a4e"/>
+          <circle cx="465" cy="392" r="12" fill="#2e2115"/>
+          <circle cx="465" cy="392" r="6" fill="#c9a227"/>
+        </g>
+        <!-- lever -->
+        <g id="leverArt">
+          <rect x="1090" y="360" width="60" height="90" rx="8" fill="#2e3448"/>
+          <circle cx="1120" cy="405" r="18" fill="#1a1626"/>
+          <line id="leverArm" x1="1120" y1="405" x2="1120" y2="340" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="1120" cy="336" r="10" fill="#e8b64c"/>
+        </g>
+        <!-- stairs down -->
+        <g fill="#54371f">
+          <rect x="40" y="524" width="170" height="14" rx="2"/>
+          <rect x="40" y="500" width="140" height="14" rx="2"/>
+          <rect x="40" y="476" width="110" height="14" rx="2"/>
+          <rect x="40" y="452" width="80" height="14" rx="2"/>
+        </g>
+        <!-- tools on the floor -->
+        <rect x="820" y="522" width="90" height="12" rx="4" fill="#6e737a"/>
+        <circle cx="905" cy="528" r="9" fill="#8a8f96"/>
+      </svg>
+      <button class="hotspot" data-h="lamp" style="left:47%;top:38%">💡<span>The great lamp</span></button>
+      <button class="hotspot" data-h="lens" style="left:53%;top:30%">🔍<span>Lens — smeared</span></button>
+      <button class="hotspot" data-h="filler" style="left:33%;top:68%">⛽<span>Oil filler</span></button>
+      <button class="hotspot" data-h="lever" style="left:85%;top:64%">🎚️<span>Beam lever</span></button>
+      <button class="hotspot" data-h="stairs" style="left:9%;top:82%">🪜<span>Stairs down</span></button>
+      <button class="hotspot" data-h="panes" style="left:20%;top:20%">🌊<span>Night sea</span></button>
+    </div>
+  </main>
+
+  <section id="dialogue">
+    <div id="speaker">Maren</div>
+    <div id="line">So the new apprentice finally came up the hill. The lamp's been dark an hour, child — and there's a ship out there in the storm.</div>
+  </section>
+
+  <footer id="inventoryBar">
+    <div id="invLabel">🎒 Inventory — click an item, then click where to use it</div>
+    <div id="inventory"></div>
+    <div id="stats">Clicks: <b id="clickCount">0</b> · Time: <b id="timeCount">0:00</b></div>
+  </footer>
+
+  <!-- journal modal -->
+  <div id="journalModal" class="modal hidden">
+    <div class="modalBox">
+      <h2>📖 The Keeper's Journal</h2>
+      <p><i>“…the lamp was first lit in the year <b>1847</b>, and Maren swears by it still.
+      I keep the drawer code the same as that year, so I never forget it. The spare lens
+      cloth is in the drawer with the brass key. Oil lives on the cottage shelf; matches
+      are in my pocket already. A clean lens throws the beam twice as far — polish it
+      before you light her, or don't bother lighting her at all…”</i></p>
+      <button class="closeBtn" data-close="journalModal">Close the journal</button>
+    </div>
+  </div>
+
+  <!-- code modal -->
+  <div id="codeModal" class="modal hidden">
+    <div class="modalBox">
+      <h2>🗄️ The desk drawer</h2>
+      <p>Brass lock, four wheels. Maren's voice drifts over: <i>“The year the lamp was first lit, child.”</i></p>
+      <div id="codeRow">
+        <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="····" autocomplete="off">
+        <button id="codeTry">Unlock</button>
+      </div>
+      <p id="codeMsg"></p>
+      <button class="closeBtn" data-close="codeModal">Step away</button>
+    </div>
+  </div>
+
+  <!-- help modal -->
+  <div id="helpModal" class="modal hidden">
+    <div class="modalBox">
+      <h2>🕯️ How to play</h2>
+      <p><b>Goal:</b> relight the great lamp before the ship reaches the rocks.</p>
+      <p>Click a glowing spot to look at it or talk to it. Click an item in your inventory
+      to pick it up, then click a spot to use it there. Maren's hints change as you make
+      progress — when in doubt, ask her.</p>
+      <p>Polishing the lens before lighting the lamp earns a bonus. Fewer clicks and a
+      faster finish mean a higher score.</p>
+      <button class="closeBtn" data-close="helpModal">Got it</button>
+    </div>
+  </div>
+
+  <!-- win overlay -->
+  <div id="winModal" class="modal hidden">
+    <div class="modalBox win">
+      <h2>✨ THE LIGHT IS LIT ✨</h2>
+      <p>The beam sweeps the black water — and out in the storm, the ship turns away from the rocks.</p>
+      <p id="winStats"></p>
+      <p id="winGrade"></p>
+      <button id="againBtn">Play again</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
